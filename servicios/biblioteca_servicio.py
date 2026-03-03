@@ -96,3 +96,70 @@ class BibliotecaServicio:
         else:
             for usuario in self.__usuarios.values():
                 print(usuario)
+    # =============================
+    # QUITAR LIBRO
+    # =============================
+    def quitar_libro(self, isbn):
+        if isbn in self.__libros:
+            del self.__libros[isbn]
+            print("Libro eliminado correctamente.")
+        else:
+            print("Libro no encontrado.")
+
+    # =============================
+    # DAR DE BAJA USUARIO
+    # =============================
+    def dar_baja_usuario(self, user_id):
+        if user_id in self.__usuarios:
+            del self.__usuarios[user_id]
+            self.__ids_registrados.remove(user_id)
+            print("Usuario eliminado correctamente.")
+        else:
+            print("Usuario no encontrado.")
+
+    # =============================
+    # BUSCAR POR TÍTULO
+    # =============================
+    def buscar_por_titulo(self, titulo):
+        encontrados = []
+
+        for libro in self.__libros.values():
+            if libro.get_titulo().lower() == titulo.lower():
+                encontrados.append(libro)
+
+        return encontrados
+
+    # =============================
+    # BUSCAR POR AUTOR
+    # =============================
+    def buscar_por_autor(self, autor):
+        encontrados = []
+
+        for libro in self.__libros.values():
+            if libro.get_autor().lower() == autor.lower():
+                encontrados.append(libro)
+
+        return encontrados
+
+    # =============================
+    # BUSCAR POR CATEGORÍA
+    # =============================
+    def buscar_por_categoria(self, categoria):
+        encontrados = []
+
+        for libro in self.__libros.values():
+            if libro.get_categoria().lower() == categoria.lower():
+                encontrados.append(libro)
+
+        return encontrados
+
+    # =============================
+    # LISTAR LIBROS PRESTADOS
+    # =============================
+    def listar_prestados_usuario(self, user_id):
+        if user_id in self.__usuarios:
+            usuario = self.__usuarios[user_id]
+            return usuario.get_libros_prestados()
+        else:
+            print("Usuario no encontrado.")
+            return []
