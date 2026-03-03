@@ -4,7 +4,7 @@ from modelos.libro import Libro
 from modelos.usuario import Usuario
 from servicios.biblioteca_servicio import BibliotecaServicio
 
-
+print("ESTE ES MI MAIN CORRECTO")
 def mostrar_menu():
     print("\n========= SISTEMA DE BIBLIOTECA DIGITAL =========")
     print("1. Añadir libro")
